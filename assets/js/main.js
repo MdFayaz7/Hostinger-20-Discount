@@ -1,7 +1,7 @@
-// Referral links: India store (.in, ₹) and Global store (.com, $).
+// Discount links (short redirects, see vercel.json): India store (.in, ₹) and Global store (.com, $).
 const LINKS = {
-  in: "https://www.hostinger.com/in?REFERRALCODE=FWHFAYAZMLXB",
-  com: "https://www.hostinger.com?REFERRALCODE=FWHFAYAZMLXB",
+  in: "https://hostinger-deal.vercel.app/go-in",
+  com: "https://hostinger-deal.vercel.app/go",
 };
 
 // Best guess at the visitor's store: India by timezone or browser language, otherwise Global.
@@ -56,7 +56,7 @@ async function copyLink() {
   const link = LINKS[STORE];
   try {
     await navigator.clipboard.writeText(link);
-    showToast(`${STORE === "in" ? "India" : "Global"} referral link copied ✓`);
+    showToast(`${STORE === "in" ? "India" : "Global"} discount link copied ✓`);
   } catch {
     window.prompt("Copy this link:", link);
   }
