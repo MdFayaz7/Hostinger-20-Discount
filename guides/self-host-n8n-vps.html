@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Self-Host n8n on a Hostinger VPS (2026 Guide)</title>
+  <meta name="description" content="Choose the right VPS size for n8n, install it from the one-click template, secure it with HTTPS and two-factor login, and keep it updated and backed up.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://hostinger-deal.vercel.app/guides/self-host-n8n-vps">
+  <meta name="theme-color" content="#673de6">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Hosting Guide">
+  <meta property="og:title" content="Self-host n8n on a VPS">
+  <meta property="og:description" content="Choose the right VPS size for n8n, install it from the one-click template, secure it with HTTPS and two-factor login, and keep it updated and backed up.">
+  <meta property="og:url" content="https://hostinger-deal.vercel.app/guides/self-host-n8n-vps">
+  <meta property="og:image" content="https://hostinger-deal.vercel.app/assets/og-guide.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css?v=3">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "Article", "headline": "Self-host n8n on a VPS", "description": "Choose the right VPS size for n8n, install it from the one-click template, secure it with HTTPS and two-factor login, and keep it updated and backed up.",
+    "dateModified": "2026-12-09", "datePublished": "2026-12-09", "mainEntityOfPage": "https://hostinger-deal.vercel.app/guides/self-host-n8n-vps",
+    "author": {"@type": "Organization", "name": "Hosting Guide"}}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="brand" href="/" aria-label="Hosting Guide home">
+        <span class="brand__mark" aria-hidden="true">HG</span>
+        <span class="brand__text">Hosting<strong>Guide</strong></span>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="/#pick">Pick a plan</a>
+        <a href="/#guides">Guides</a>
+        <a href="/#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="article-head">
+      <div class="wrap">
+        <p class="crumbs"><a href="/">Home</a> › <a href="/#guides">Guides</a></p>
+        <h1>Self-host n8n on a VPS</h1>
+        <p>Run your automations on your own server, with no per-execution limits.</p>
+      </div>
+    </section>
+    <article class="article">
+      <div class="wrap prose">
+        <h2>Why self-host n8n?</h2>
+        <ul>
+          <li><strong>No execution caps.</strong> Your limit is the server, not a pricing tier.</li>
+          <li><strong>Your data stays on your server.</strong> Useful when workflows touch customer data.</li>
+          <li><strong>Fixed monthly cost</strong>, however many workflows you run.</li>
+        </ul>
+        <p>The trade-off is that updates, backups and security are your job. This guide covers all three.</p>
+
+        <h2>Which VPS size?</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Use</th><th>Suggested plan</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Learning, a few light workflows</th><td>KVM 1</td></tr>
+            <tr><th scope="row">Daily use, AI nodes, several active workflows</th><td>KVM 2</td></tr>
+            <tr><th scope="row">Heavy data processing or a team</th><td>KVM 4 or higher</td></tr>
+          </tbody>
+        </table></div>
+        <p>You can upgrade later from the dashboard, so start with the smaller one if you're unsure. Check current specs on Hostinger's VPS page.</p>
+
+        <h2>Step 1: create the VPS with the n8n template</h2>
+        <ol>
+          <li>Buy a VPS plan and start the setup.</li>
+          <li>Pick the server location closest to you or to the services you call most.</li>
+          <li>When asked for an operating system, switch to the <strong>Application</strong> tab and choose <strong>n8n</strong>. This installs Ubuntu with n8n already running in Docker.</li>
+          <li>Set a strong root password, or better, add an SSH key.</li>
+        </ol>
+
+        <h2>Step 2: open n8n and create the owner account</h2>
+        <p>When the server is ready, the VPS overview shows a button or link to open n8n. Open it and create the owner account straight away, because until you do, anyone who finds the address could.</p>
+
+        <h2>Step 3: secure it</h2>
+        <ul>
+          <li><strong>Use HTTPS.</strong> The template serves n8n over HTTPS on your server's hostname. If you add your own domain, point an A record at the VPS IP and update the domain in the template's settings.</li>
+          <li><strong>Turn on two-factor login</strong> in n8n under Settings → Personal.</li>
+          <li><strong>Enable the firewall</strong> in the VPS dashboard and allow only ports 22, 80 and 443.</li>
+          <li><strong>Never paste API keys into workflow nodes.</strong> Store them in n8n's Credentials.</li>
+        </ul>
+
+        <h2>Step 4: keep it updated</h2>
+        <p>n8n releases often. Connect over SSH, go to the folder that holds the template's <code>docker-compose.yml</code>, and run:</p>
+<pre><code>docker compose pull
+docker compose up -d</code></pre>
+        <p>Your workflows live in a Docker volume, so they survive the update. Take a snapshot first anyway.</p>
+
+        <h2>Step 5: back it up</h2>
+        <ul>
+          <li>Turn on automatic backups or take a <strong>snapshot</strong> from the VPS dashboard before every update.</li>
+          <li>Export important workflows as JSON from the n8n editor and keep a copy elsewhere.</li>
+        </ul>
+        <p class="note">Template details can change between versions. If a step looks different in your dashboard, follow what the dashboard shows.</p>
+        <div class="deal">
+          <div><strong>Reader discount: 20% off</strong><span>Added in your cart for eligible new customers, or enter code <code>FWHFAYAZMLXB</code>. Check the discount line before you pay.</span></div>
+          <div class="deal__btns">
+            <a class="btn btn--primary" href="/go-in" target="_blank" rel="sponsored noopener">🇮🇳 India store (₹)</a>
+            <a class="btn btn--outline" href="/go" target="_blank" rel="sponsored noopener">🌍 Global store ($)</a>
+          </div>
+        </div>
+
+        <p class="more">More guides: <a href="/guides/which-hosting-plan">Which plan to pick</a> · <a href="/guides/launch-website">Launch your first website</a></p>
+      </div>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <p><strong>Disclosure:</strong> This is an independent website and is not affiliated with, owned by or endorsed by Hostinger International Ltd. "Hostinger" is a trademark of its owner and is used here only to describe the products. Some links are partner links; the site owner may earn a commission when you purchase, at no extra cost to you.</p>
+      <p>Last updated: <time datetime="2026-12-09">9 December 2026</time>. Plan features and prices change, so check Hostinger's site for current details.</p>
+    </div>
+  </footer>
+</body>
+</html>
